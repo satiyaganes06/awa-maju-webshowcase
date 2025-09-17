@@ -83,15 +83,15 @@ const WhyUs = () => {
 
         <div className="mt-16 text-center reveal">
           <p className="text-xl font-medium mb-8">Trusted by Leading Companies in Penang</p>
-          <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-8 items-center">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-8 items-center">
             
-            <div className="client-logo reveal" style={{animationDelay: "200ms"}}>
+            {/* <div className="client-logo reveal" style={{animationDelay: "200ms"}}>
               <img 
                 src="https://1000logos.net/wp-content/uploads/2020/05/Micron-Logo.png" 
                 alt="Micron" 
                 className="h-12 w-auto mx-auto opacity-80 hover:opacity-100 transition-opacity duration-300"
               />
-            </div>
+            </div> */}
             <div className="client-logo reveal" style={{animationDelay: "400ms"}}>
               <img 
                 src="https://amcham.com.my/wp-content/uploads/640px-Flex_logo_2015.svg_.png" 
