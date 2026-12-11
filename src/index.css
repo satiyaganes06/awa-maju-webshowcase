@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 220 10% 8%;
+    --foreground: 20 20% 7%;
 
     --card: 0 0% 100%;
     --card-foreground: 220 10% 8%;
@@ -13,10 +13,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 220 10% 8%;
 
-    --primary: 0 84% 60%;
+    --primary: 0 72% 48%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 200 15% 96%;
+    --secondary: 40 12% 95%;
     --secondary-foreground: 220 10% 8%;
 
     --muted: 200 15% 96%;
@@ -96,7 +96,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans tracking-tight;
+    @apply font-display tracking-tight;
   }
 
   .glass-bg {
@@ -198,3 +198,13 @@
   opacity: 1;
   transform: scale(1);
 }
+
+/* Marquee */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { transition: none; }
+}
+.turmeric-underline { background: linear-gradient(transparent 62%, hsl(41 91% 56% / .85) 62% 92%, transparent 92%); }

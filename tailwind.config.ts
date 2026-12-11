@@ -65,7 +65,8 @@ export default {
 				}
 			},
 			fontFamily: {
-				sans: ['SF Pro Display', 'Inter', 'sans-serif'],
+				sans: ['DM Sans', 'system-ui', 'sans-serif'],
+				display: ['Bricolage Grotesque', 'DM Sans', 'sans-serif'],
 				serif: ['Georgia', 'serif'],
 			},
 			borderRadius: {

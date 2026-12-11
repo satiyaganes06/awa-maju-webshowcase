@@ -26,21 +26,19 @@ const WhyUs = () => {
   }, []);
 
   return (
-    <section id="why-us" className="py-20 md:py-28 bg-white">
+    <section id="why-us" className="py-24 md:py-32 bg-white">
       <div className="container mx-auto px-6 md:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16 reveal">
-          <div className="inline-block mb-4 bg-primary/10 px-4 py-2 rounded-full">
-            <p className="text-primary font-medium text-sm">Why Choose Us</p>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            What Sets Us Apart
+        <div className="max-w-4xl mb-14 reveal">
+          <p className="text-primary font-semibold mb-4">Why Awa Maju</p>
+          <h2 className="font-display text-4xl md:text-6xl font-extrabold leading-[1.05]">
+            Why Penang's multinationals <span className="turmeric-underline">keep us</span> on the contract.
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Discover the unique advantages that make Awa Maju Jaya (M) Sdn Bhd the preferred food service partner for leading multinational companies in Penang.
+          <p className="text-lg text-muted-foreground mt-6 max-w-2xl">
+            Awa Maju Jaya (M) Sdn Bhd has served leading companies in Penang for over a decade. Here is what they get from us.
           </p>
         </div>
 
-        <div className="glass-card p-8 md:p-10 reveal">
+        <div className="rounded-3xl bg-secondary p-4 md:p-8 reveal">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
             <FeatureCard
               icon={<BadgeCheck className="w-5 h-5" />}
@@ -81,31 +79,19 @@ const WhyUs = () => {
           </div>
         </div>
 
-        <div className="mt-16 text-center reveal">
-          <p className="text-xl font-medium mb-8">Trusted by Leading Companies in Penang</p>
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-8 items-center">
-            
-            {/* <div className="client-logo reveal" style={{animationDelay: "200ms"}}>
-              <img 
-                src="https://1000logos.net/wp-content/uploads/2020/05/Micron-Logo.png" 
-                alt="Micron" 
-                className="h-12 w-auto mx-auto opacity-80 hover:opacity-100 transition-opacity duration-300"
-              />
-            </div> */}
-            <div className="client-logo reveal" style={{animationDelay: "400ms"}}>
-              <img 
-                src="https://amcham.com.my/wp-content/uploads/640px-Flex_logo_2015.svg_.png" 
-                alt="Flex" 
-                className="h-12 w-auto mx-auto opacity-80 hover:opacity-100 transition-opacity duration-300"
-              />
-            </div>
-            <div className="client-logo reveal" style={{animationDelay: "100ms"}}>
-              <img 
-                src="https://firebasestorage.googleapis.com/v0/b/mad-mini-project-c822d.appspot.com/o/Test%2FUCT%20Logo.png?alt=media&token=254cd3a6-014f-4196-9af2-7f3d786487b7" 
-                alt="Intel" 
-                className="h-12 w-auto mx-auto opacity-80 hover:opacity-100 transition-opacity duration-300"
-              />
-            </div>
+        <div className="mt-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-12 rounded-3xl border border-border px-8 py-6 reveal">
+          <p className="font-display text-xl font-bold md:max-w-[14rem] leading-snug">Trusted by leading companies in Penang</p>
+          <div className="flex flex-1 flex-wrap items-center justify-start md:justify-end gap-x-14 gap-y-6">
+            <img
+              src="https://amcham.com.my/wp-content/uploads/640px-Flex_logo_2015.svg_.png"
+              alt="Flex"
+              className="h-10 w-auto"
+            />
+            <img
+              src="/lovable-uploads/uct_logo.png"
+              alt="UCT"
+              className="h-10 w-auto"
+            />
           </div>
         </div>
       </div>

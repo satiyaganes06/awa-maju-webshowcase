@@ -1,66 +1,65 @@
-
-import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
-import AnimatedImage from "../ui/AnimatedImage";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+
+const dishes = [
+  "Nasi Campur", "Mee Goreng Mamak", "Roti Canai", "Char Kuey Teow", "Ayam Percik",
+  "Nasi Kandar", "Laksa Penang", "Teh Tarik", "Rojak Buah", "Kuih-Muih",
+];
 
 const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 100);
-
-    return () => clearTimeout(timer);
+    const t = setTimeout(() => setReady(true), 80);
+    return () => clearTimeout(t);
   }, []);
 
-  return (
-    <section id="home" className="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      <div className="container mx-auto px-6 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div className={`transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-            <div className="inline-block mb-6 bg-primary/10 px-4 py-2 rounded-full">
-              <p className="text-primary font-medium text-sm">Trusted Food Contract Services</p>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Elevating Corporate <br className="hidden md:block" />
-              <span className="text-primary">Dining Experience</span>
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 max-w-lg">
-              Providing exceptional food contract services to multinational companies across Penang, Malaysia. Quality ingredients, diverse menus, and reliable service.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" asChild>
-                <a href="#contact">Get Started</a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#services">Explore Services</a>
-              </Button>
-            </div>
-          </div>
+  const rise = (d: number) => ({
+    style: { transitionDelay: `${d}ms` },
+    className: `transition-all duration-1000 ease-out ${ready ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`,
+  });
 
-          <div className={`relative transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-            <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
-            <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-xl">
-              <AnimatedImage
-                src="https://kingsxi.com.au/wp-content/uploads/2024/08/AdobeStock_644498647-1024x724.jpeg"
-                alt="Corporate dining experience"
-                className="w-full h-[500px] object-cover rounded-2xl"
-                animation="scale-in"
-              />
-            </div>
-          </div>
+  return (
+    <section id="home" className="relative bg-[#15110E] text-white overflow-hidden">
+      <img
+        src="/lovable-uploads/hero.jpeg"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover opacity-60"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#15110E] via-[#15110E]/50 to-[#15110E]/70" />
+
+      <div className="relative container mx-auto px-6 md:px-8 pt-36 md:pt-44 pb-16 min-h-[88vh] flex flex-col justify-end">
+        <div {...rise(0)} className={`${rise(0).className} inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur px-4 py-1.5 text-sm mb-8`}>
+          <MapPin className="w-4 h-4 text-[#F5B82E]" /> Food contract services · Penang, Malaysia
         </div>
 
-        <div className="flex justify-center mt-16">
-          <a 
-            href="#services" 
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-primary animate-float"
-          >
-            <ChevronDown />
-          </a>
+        <h1 {...rise(100)} className={`${rise(100).className} font-display font-extrabold leading-[0.95] tracking-tight text-5xl sm:text-7xl lg:text-[8.5rem] max-w-5xl`}>
+          Good food,<br />
+          <span className="text-[#F5B82E]">on the dot,</span><br />
+          every shift.
+        </h1>
+
+        <div className="mt-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+          <p {...rise(250)} className={`${rise(250).className} text-lg md:text-xl text-white/80 max-w-xl`}>
+            We run cafeterias and catering for multinational companies across Penang — local and international menus, quality ingredients, and service you can set your clock by.
+          </p>
+          <div {...rise(400)} className={`${rise(400).className} flex flex-col sm:flex-row gap-3`}>
+            <a href="#contact" className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold hover:bg-red-600 transition-colors">
+              Request a proposal <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="#services" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-4 font-semibold hover:bg-white/10 transition-colors">
+              What we serve <ArrowUpRight className="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative marquee overflow-hidden border-y border-white/10 bg-primary py-4" aria-hidden="true">
+        <div className="marquee-track flex gap-10 font-display text-xl md:text-2xl font-semibold whitespace-nowrap">
+          {[...dishes, ...dishes].map((d, i) => (
+            <span key={i} className="flex items-center gap-10">
+              {d} <span className="text-[#F5B82E]">✦</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>
